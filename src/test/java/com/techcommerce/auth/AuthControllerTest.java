@@ -208,17 +208,17 @@ class AuthControllerTest {
                         .param("password", "Pass1234!"))
                 .andExpect(status().isForbidden());
 
-        // Repeated navigation to storefront or unimplemented/404 feature routes preserves currentUser in model & request
-        for (String path : new String[]{"/orders", "/cart"}) {
-            MvcResult notFoundRes = mockMvc.perform(get(path).cookie(staffCookie))
-                    .andExpect(status().isNotFound())
+        // Repeated navigation to storefront & order/cart routes preserves currentUser in model & request
+        for (String path : new String[]{"/products", "/orders", "/cart"}) {
+            MvcResult okRes = mockMvc.perform(get(path).cookie(staffCookie))
+                    .andExpect(status().isOk())
                     .andReturn();
-            assertThat(notFoundRes.getRequest().getAttribute("currentUser")).isInstanceOf(UserPrincipal.class);
+            assertThat(okRes.getRequest().getAttribute("currentUser")).isInstanceOf(UserPrincipal.class);
         }
-        MvcResult productsRes = mockMvc.perform(get("/products").cookie(staffCookie))
-                .andExpect(status().isOk())
+        MvcResult notFoundRes = mockMvc.perform(get("/non-existent-route-404").cookie(staffCookie))
+                .andExpect(status().isNotFound())
                 .andReturn();
-        assertThat(productsRes.getRequest().getAttribute("currentUser")).isInstanceOf(UserPrincipal.class);
+        assertThat(notFoundRes.getRequest().getAttribute("currentUser")).isInstanceOf(UserPrincipal.class);
     }
 
     @Test

@@ -54,4 +54,21 @@ public class OrderEmailListener {
             log.warn("Failed to process OrderCreatedEvent email for order {}: {}", event.orderCode(), ex.getMessage());
         }
     }
+
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    public void onReturnRequestChanged(DomainEvents.ReturnRequestEvent event) {
+        try {
+            if (event.customerEmail() == null || event.customerEmail().isBlank()) {
+                return;
+            }
+            emailService.sendReturnStatusEmail(
+                    event.customerEmail(),
+                    event.orderCode(),
+                    event.status(),
+                    ""
+            );
+        } catch (Exception ex) {
+            log.warn("Failed to process ReturnRequestEvent email for order {}: {}", event.orderCode(), ex.getMessage());
+        }
+    }
 }
