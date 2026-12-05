@@ -1,6 +1,7 @@
 package com.techcommerce.store;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -20,4 +21,12 @@ public interface StoreInventoryRepository extends JpaRepository<StoreInventory, 
 
     @Query("SELECT si FROM StoreInventory si WHERE si.variant.product.id = :productId AND si.store.active = true ORDER BY si.store.id ASC")
     List<StoreInventory> findByProductIdInActiveStores(@Param("productId") Long productId);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query(value = "UPDATE store_inventory SET quantity = quantity - :qty, updated_at = CURRENT_TIMESTAMP WHERE store_id = :storeId AND variant_id = :variantId AND quantity >= :qty", nativeQuery = true)
+    int tryDecrementStockAtomically(@Param("storeId") Long storeId, @Param("variantId") Long variantId, @Param("qty") int qty);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query(value = "UPDATE store_inventory SET quantity = quantity + :qty, updated_at = CURRENT_TIMESTAMP WHERE store_id = :storeId AND variant_id = :variantId", nativeQuery = true)
+    int incrementStockAtomically(@Param("storeId") Long storeId, @Param("variantId") Long variantId, @Param("qty") int qty);
 }

@@ -157,7 +157,7 @@
                 <!-- Action Buttons: Add to Cart / Compare / Wishlist -->
                 <div class="flex flex-wrap items-center gap-3 pt-3">
                     <c:if test="${not empty selectedVariant and currentBranchStock > 0}">
-                        <form action="${pageContext.request.contextPath}/cart/add" method="post" class="flex-1 min-w-[200px]">
+                        <form action="${pageContext.request.contextPath}/cart/add" method="post" class="flex-1 min-w-[180px]">
                             <c:if test="${not empty _csrf}">
                                 <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                             </c:if>
@@ -169,6 +169,11 @@
                                 <span>Thêm vào giỏ hàng</span>
                             </button>
                         </form>
+                        <a href="${pageContext.request.contextPath}/checkout?buyNowVariantId=${selectedVariant.id}&quantity=1"
+                           class="flex-1 min-w-[140px] py-3 px-5 rounded-xl bg-tertiary-container hover:bg-tertiary text-on-tertiary text-xs font-semibold shadow-sm flex items-center justify-center gap-2 text-decoration-none">
+                            <span class="material-symbols-outlined text-[18px]">bolt</span>
+                            <span>Mua ngay</span>
+                        </a>
                     </c:if>
 
                     <form action="${pageContext.request.contextPath}/compare/add" method="post" class="inline">
