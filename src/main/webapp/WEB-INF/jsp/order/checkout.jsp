@@ -4,29 +4,29 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <title>Thanh toán - TechCommerce</title>
+    <title>Đặt hàng &amp; Thanh toán - TechCommerce</title>
 </head>
 <body>
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
         <div>
-            <h1 class="text-2xl font-headline font-bold text-on-surface mb-1">Xác nhận đặt hàng</h1>
-            <p class="text-xs text-on-surface-variant mb-0">
+            <h1 class="text-2xl font-headline font-bold text-[#191c1e] mb-1">Đặt hàng &amp; Thanh toán</h1>
+            <p class="text-xs text-[#424754] mb-0">
                 Chi nhánh xử lý:
-                <span class="font-mono font-semibold text-primary"><c:out value="${checkoutStore.code}"/></span>
-                — <span class="font-medium text-on-surface"><c:out value="${checkoutStore.name}"/></span>
+                <span class="font-mono tabular-nums font-semibold text-[#3b82f6]"><c:out value="${checkoutStore.code}"/></span>
+                · <span class="font-medium text-[#191c1e]"><c:out value="${checkoutStore.name}"/></span>
                 <c:if test="${buyNowMode}">
-                    <span class="ml-2 px-2 py-0.5 rounded-full bg-primary-fixed text-primary text-[10px] font-bold">Chế độ Mua ngay</span>
+                    <span class="ml-2 px-2.5 py-0.5 rounded-full bg-[#ccfbf1] text-[#0f766e] text-[11px] font-label font-semibold">Mua ngay</span>
                 </c:if>
             </p>
         </div>
-        <a href="${pageContext.request.contextPath}/cart" class="text-xs font-semibold text-primary-container hover:underline text-decoration-none">
+        <a href="${pageContext.request.contextPath}/cart" class="text-xs font-label font-semibold text-[#3b82f6] hover:underline text-decoration-none">
             ← Quay lại giỏ hàng
         </a>
     </div>
 
     <c:if test="${not empty errorMessage}">
-        <div class="rounded-xl px-4 py-3 bg-error-container text-on-error-container text-xs font-medium">
+        <div class="rounded-lg px-4 py-3 bg-[#fef2f2] border border-[#fecaca] text-[#ba1a1a] text-xs font-medium">
             <c:out value="${errorMessage}"/>
         </div>
     </c:if>
@@ -40,168 +40,161 @@
             <input type="hidden" name="buyNowQuantity" value="${buyNowQuantity}"/>
         </c:if>
 
-        <!-- Left column: Fulfillment, Address, Payment -->
-        <div class="lg:col-span-7 space-y-6">
-            <!-- Fulfillment Type -->
-            <div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm border border-surface-container-high space-y-4">
-                <h2 class="text-base font-headline font-bold text-on-surface mb-0">1. Hình thức nhận hàng</h2>
+        <div class="lg:col-span-7 space-y-5">
+            <!-- 1. Fulfillment -->
+            <div class="p-5 rounded-lg bg-white border border-slate-200 space-y-3">
+                <h2 class="text-base font-headline font-semibold text-[#191c1e] mb-0">1. Hình thức nhận hàng</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <label class="p-4 rounded-xl border border-outline-variant cursor-pointer flex items-start gap-3 hover:border-primary-container">
-                        <input type="radio" name="fulfillmentType" value="DELIVERY" checked class="mt-1 js-fulfillment-radio"/>
+                    <label class="p-3.5 rounded-lg border border-slate-200 cursor-pointer flex items-start gap-2.5 hover:border-[#3b82f6]">
+                        <input type="radio" name="fulfillmentType" value="DELIVERY" checked class="mt-0.5 js-fulfillment-radio"/>
                         <div>
-                            <div class="text-xs font-headline font-bold text-on-surface">Giao hàng tận nơi</div>
-                            <div class="text-[11px] text-on-surface-variant">Giao từ chi nhánh <c:out value="${checkoutStore.name}"/></div>
+                            <div class="text-xs font-headline font-semibold text-[#191c1e]">Giao hàng tận nơi</div>
+                            <div class="text-[11px] text-[#424754]">Xuất kho từ <c:out value="${checkoutStore.code}"/></div>
                         </div>
                     </label>
-                    <label class="p-4 rounded-xl border border-outline-variant cursor-pointer flex items-start gap-3 hover:border-primary-container">
-                        <input type="radio" name="fulfillmentType" value="PICKUP" class="mt-1 js-fulfillment-radio"/>
+                    <label class="p-3.5 rounded-lg border border-slate-200 cursor-pointer flex items-start gap-2.5 hover:border-[#3b82f6]">
+                        <input type="radio" name="fulfillmentType" value="PICKUP" class="mt-0.5 js-fulfillment-radio"/>
                         <div>
-                            <div class="text-xs font-headline font-bold text-on-surface">Nhận tại chi nhánh</div>
-                            <div class="text-[11px] text-on-surface-variant">Nhận tại quầy sau 15 phút (<c:out value="${checkoutStore.address}"/>)</div>
+                            <div class="text-xs font-headline font-semibold text-[#191c1e]">Nhận tại chi nhánh</div>
+                            <div class="text-[11px] text-[#424754]">Nhận tại quầy sau 15 phút</div>
                         </div>
                     </label>
                 </div>
             </div>
 
-            <!-- Recipient / Address Book -->
-            <div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm border border-surface-container-high space-y-4">
+            <!-- 2. Address Book -->
+            <div class="p-5 rounded-lg bg-white border border-slate-200 space-y-3">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-base font-headline font-bold text-on-surface mb-0">2. Thông tin người nhận</h2>
-                    <a href="${pageContext.request.contextPath}/profile" class="text-[11px] font-semibold text-primary-container hover:underline text-decoration-none">
-                        Quản lý sổ địa chỉ
+                    <h2 class="text-base font-headline font-semibold text-[#191c1e] mb-0">2. Thông tin người nhận</h2>
+                    <a href="${pageContext.request.contextPath}/profile" class="text-xs font-label font-semibold text-[#3b82f6] hover:underline text-decoration-none">
+                        Sổ địa chỉ
                     </a>
                 </div>
 
                 <c:if test="${not empty addresses}">
                     <div class="space-y-2">
-                        <div class="text-xs font-semibold text-on-surface-variant">Chọn từ sổ địa chỉ đã lưu:</div>
                         <c:forEach var="addr" items="${addresses}">
-                            <label class="p-3.5 rounded-xl border border-outline-variant cursor-pointer flex items-start gap-3 hover:border-primary-container">
-                                <input type="radio" name="addressId" value="${addr.id}"
-                                       ${addr.defaultAddress ? 'checked' : ''}
-                                       class="mt-1 js-address-radio"/>
+                            <label class="p-3 rounded-lg border border-slate-200 cursor-pointer flex items-start gap-2.5 hover:border-[#3b82f6]">
+                                <input type="radio" name="addressId" value="${addr.id}" ${addr.defaultAddress ? 'checked' : ''} class="mt-0.5 js-address-radio"/>
                                 <div class="text-xs">
-                                    <div class="font-bold text-on-surface">
-                                        <c:out value="${addr.recipientName}"/> · <span class="font-mono"><c:out value="${addr.phone}"/></span>
+                                    <div class="font-semibold text-[#191c1e]">
+                                        <c:out value="${addr.recipientName}"/> · <span class="font-mono tabular-nums"><c:out value="${addr.phone}"/></span>
                                         <c:if test="${addr.defaultAddress}">
-                                            <span class="ml-1.5 px-2 py-0.5 rounded-full bg-tertiary-fixed/40 text-tertiary text-[10px]">Mặc định</span>
+                                            <span class="ml-1.5 px-2 py-0.5 rounded-full bg-[#ccfbf1] text-[#0f766e] text-[10px] font-label font-semibold">Mặc định</span>
                                         </c:if>
                                     </div>
-                                    <div class="text-on-surface-variant">
-                                        <c:out value="${addr.addressLine}"/>, <c:out value="${addr.city}"/>
-                                    </div>
+                                    <div class="text-[#424754]"><c:out value="${addr.addressLine}"/>, <c:out value="${addr.city}"/></div>
                                 </div>
                             </label>
                         </c:forEach>
-                        <label class="p-3.5 rounded-xl border border-outline-variant cursor-pointer flex items-center gap-3 hover:border-primary-container">
+                        <label class="p-3 rounded-lg border border-slate-200 cursor-pointer flex items-center gap-2.5 hover:border-[#3b82f6]">
                             <input type="radio" name="addressId" value="" class="js-address-radio"/>
-                            <span class="text-xs font-semibold text-on-surface">Nhập địa chỉ nhận hàng khác</span>
+                            <span class="text-xs font-semibold text-[#191c1e]">Nhập địa chỉ khác</span>
                         </label>
                     </div>
                 </c:if>
 
                 <div id="manual-address-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 ${not empty addresses ? 'hidden' : ''}">
                     <div>
-                        <label class="block text-xs font-semibold text-on-surface-variant mb-1">Họ tên người nhận</label>
+                        <label class="block text-xs font-label font-semibold text-[#424754] mb-1">Họ tên người nhận</label>
                         <input type="text" name="recipientName" value="<c:out value='${currentUser.fullName}'/>"
-                               class="w-full h-10 px-3 rounded-xl border border-outline-variant text-xs"/>
+                               class="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-[#3b82f6] focus:outline-none"/>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-on-surface-variant mb-1">Số điện thoại</label>
+                        <label class="block text-xs font-label font-semibold text-[#424754] mb-1">Số điện thoại</label>
                         <input type="text" name="recipientPhone" placeholder="09xxxxxxxx"
-                               class="w-full h-10 px-3 rounded-xl border border-outline-variant text-xs"/>
+                               class="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs font-mono focus:border-[#3b82f6] focus:outline-none"/>
                     </div>
-                    <div class="sm:col-span-2 js-shipping-address-row">
-                        <label class="block text-xs font-semibold text-on-surface-variant mb-1">Địa chỉ giao hàng</label>
-                        <input type="text" name="shippingAddress" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP"
-                               class="w-full h-10 px-3 rounded-xl border border-outline-variant text-xs"/>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-label font-semibold text-[#424754] mb-1">Địa chỉ giao hàng</label>
+                        <input type="text" name="shippingAddress" placeholder="Số nhà, đường, quận/huyện, tỉnh/TP"
+                               class="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-[#3b82f6] focus:outline-none"/>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-on-surface-variant mb-1">Ghi chú đơn hàng (tùy chọn)</label>
-                    <input type="text" name="note" placeholder="Ví dụ: Giao giờ hành chính..."
-                           class="w-full h-10 px-3 rounded-xl border border-outline-variant text-xs"/>
+                    <label class="block text-xs font-label font-semibold text-[#424754] mb-1">Ghi chú (tùy chọn)</label>
+                    <input type="text" name="note" placeholder="Ghi chú giao nhận..."
+                           class="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:border-[#3b82f6] focus:outline-none"/>
                 </div>
             </div>
 
-            <!-- Payment Method -->
-            <div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm border border-surface-container-high space-y-4">
-                <h2 class="text-base font-headline font-bold text-on-surface mb-0">3. Phương thức thanh toán</h2>
+            <!-- 3. Payment Method -->
+            <div class="p-5 rounded-lg bg-white border border-slate-200 space-y-3">
+                <h2 class="text-base font-headline font-semibold text-[#191c1e] mb-0">3. Phương thức thanh toán</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <label class="p-4 rounded-xl border border-outline-variant cursor-pointer flex items-start gap-3 hover:border-primary-container">
-                        <input type="radio" name="paymentMethod" value="COD" checked class="mt-1"/>
+                    <label class="p-3.5 rounded-lg border border-slate-200 cursor-pointer flex items-start gap-2.5 hover:border-[#3b82f6]">
+                        <input type="radio" name="paymentMethod" value="COD" checked class="mt-0.5"/>
                         <div>
-                            <div class="text-xs font-headline font-bold text-on-surface">Thanh toán khi nhận hàng (COD)</div>
-                            <div class="text-[11px] text-on-surface-variant">Kiểm tra hàng và thanh toán tiền mặt</div>
+                            <div class="text-xs font-headline font-semibold text-[#191c1e]">Thanh toán khi nhận hàng (COD)</div>
+                            <div class="text-[11px] text-[#424754]">Thanh toán tiền mặt</div>
                         </div>
                     </label>
-                    <label class="p-4 rounded-xl border border-outline-variant cursor-pointer flex items-start gap-3 hover:border-primary-container">
-                        <input type="radio" name="paymentMethod" value="VNPAY" class="mt-1"/>
+                    <label class="p-3.5 rounded-lg border border-slate-200 cursor-pointer flex items-start gap-2.5 hover:border-[#3b82f6]">
+                        <input type="radio" name="paymentMethod" value="VNPAY" class="mt-0.5"/>
                         <div>
-                            <div class="text-xs font-headline font-bold text-on-surface">VNPay Sandbox</div>
-                            <div class="text-[11px] text-on-surface-variant">Thanh toán trực tuyến qua cổng VNPay</div>
+                            <div class="text-xs font-headline font-semibold text-[#191c1e]">VNPay Sandbox</div>
+                            <div class="text-[11px] text-[#424754]">Thanh toán trực tuyến</div>
                         </div>
                     </label>
                 </div>
             </div>
         </div>
 
-        <!-- Right column: Items & Voucher & Total -->
+        <!-- Right column: Summary & Voucher -->
         <div class="lg:col-span-5">
-            <div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm border border-surface-container-high space-y-4 sticky top-24">
-                <h2 class="text-base font-headline font-bold text-on-surface mb-0">Đơn hàng của bạn</h2>
-                <div class="divide-y divide-surface-container-low max-h-72 overflow-y-auto">
+            <div class="p-5 rounded-lg bg-white border border-slate-200 space-y-4 sticky top-20">
+                <h2 class="text-base font-headline font-semibold text-[#191c1e] pb-3 border-b border-slate-200 mb-0">Chi tiết đơn hàng</h2>
+                <div class="divide-y divide-slate-200 max-h-72 overflow-y-auto">
                     <c:forEach var="item" items="${checkoutItems}">
                         <div class="py-3 flex items-center justify-between gap-3">
                             <div class="min-w-0">
-                                <div class="text-xs font-headline font-bold text-on-surface truncate"><c:out value="${item.productName}"/></div>
-                                <div class="text-[11px] text-on-surface-variant">
-                                    <c:out value="${item.variantName}"/> × <span class="font-mono font-semibold"><c:out value="${item.quantity}"/></span>
+                                <div class="text-xs font-headline font-semibold text-[#191c1e] truncate"><c:out value="${item.productName}"/></div>
+                                <div class="text-[11px] text-[#424754]">
+                                    <c:out value="${item.variantName}"/> × <span class="font-mono tabular-nums font-semibold"><c:out value="${item.quantity}"/></span>
                                 </div>
                             </div>
-                            <div class="text-xs font-mono font-bold text-on-surface shrink-0">
+                            <div class="text-xs font-mono tabular-nums font-semibold text-[#191c1e] shrink-0">
                                 <fmt:formatNumber value="${item.lineTotal}" type="number" groupingUsed="true"/> ₫
                             </div>
                         </div>
                     </c:forEach>
                 </div>
 
-                <!-- Voucher Input -->
-                <div class="pt-3 border-t border-surface-container-low space-y-2">
-                    <label class="block text-xs font-semibold text-on-surface-variant">Mã giảm giá</label>
+                <div class="pt-3 border-t border-slate-200 space-y-2">
+                    <label class="block text-xs font-label font-semibold text-[#424754]">Mã giảm giá</label>
                     <div class="flex gap-2">
-                        <input type="text" id="voucher-code-input" name="voucherCode" placeholder="Nhập mã (VD: TECH10)"
-                               class="flex-1 h-10 px-3 rounded-xl border border-outline-variant text-xs uppercase font-mono"/>
+                        <input type="text" id="voucher-code-input" name="voucherCode" placeholder="Nhập mã giảm giá"
+                               class="flex-1 h-9 px-3 rounded-lg border border-slate-200 text-xs uppercase font-mono focus:border-[#3b82f6] focus:outline-none"/>
                         <button type="button" id="btn-apply-voucher"
-                                class="h-10 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold border-0">
+                                class="h-9 px-4 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[#191c1e] text-xs font-label font-semibold">
                             Áp dụng
                         </button>
                     </div>
                     <div id="voucher-message" class="text-[11px] hidden"></div>
                 </div>
 
-                <div class="pt-3 border-t border-surface-container-low space-y-2 text-xs">
-                    <div class="flex items-center justify-between text-on-surface-variant">
+                <div class="pt-3 border-t border-slate-200 space-y-2 text-xs">
+                    <div class="flex items-center justify-between text-[#424754]">
                         <span>Tạm tính</span>
-                        <span id="checkout-subtotal" data-raw="${checkoutSubtotal}" class="font-mono font-semibold text-on-surface">
+                        <span id="checkout-subtotal" data-raw="${checkoutSubtotal}" class="font-mono tabular-nums font-semibold text-[#191c1e]">
                             <fmt:formatNumber value="${checkoutSubtotal}" type="number" groupingUsed="true"/> ₫
                         </span>
                     </div>
-                    <div class="flex items-center justify-between text-on-surface-variant">
-                        <span>Giảm giá voucher</span>
-                        <span id="checkout-discount" class="font-mono font-semibold text-tertiary">-0 ₫</span>
+                    <div class="flex items-center justify-between text-[#424754]">
+                        <span>Giảm giá</span>
+                        <span id="checkout-discount" class="font-mono tabular-nums font-semibold text-[#0f766e]">-0 ₫</span>
                     </div>
-                    <div class="flex items-center justify-between text-sm font-headline font-bold text-on-surface pt-2 border-t border-surface-container-low">
+                    <div class="flex items-center justify-between text-sm font-headline font-bold text-[#191c1e] pt-2 border-t border-slate-200">
                         <span>Tổng thanh toán</span>
-                        <span id="checkout-total" class="text-lg font-mono text-primary">
+                        <span id="checkout-total" class="text-lg font-mono tabular-nums text-[#3b82f6]">
                             <fmt:formatNumber value="${checkoutSubtotal}" type="number" groupingUsed="true"/> ₫
                         </span>
                     </div>
                 </div>
 
                 <button type="submit"
-                        class="w-full py-3.5 px-5 rounded-xl bg-primary-container hover:bg-primary text-on-primary text-xs font-semibold shadow-sm border-0">
+                        class="w-full py-3 px-5 rounded-lg bg-[#3b82f6] hover:bg-[#2563eb] text-white text-xs font-label font-semibold border-0">
                     Xác nhận đặt hàng
                 </button>
             </div>
@@ -215,11 +208,7 @@
     document.querySelectorAll('.js-address-radio').forEach(function (radio) {
         radio.addEventListener('change', function () {
             if (!manualBox) return;
-            if (!this.value) {
-                manualBox.classList.remove('hidden');
-            } else {
-                manualBox.classList.add('hidden');
-            }
+            manualBox.classList.toggle('hidden', Boolean(this.value));
         });
     });
 
@@ -247,9 +236,9 @@
             const resp = await fetch(url, { credentials: 'same-origin' });
             const data = await resp.json().catch(() => ({}));
             if (msgEl) {
-                msgEl.classList.remove('hidden', 'text-tertiary', 'text-error');
+                msgEl.classList.remove('hidden', 'text-[#0f766e]', 'text-[#ba1a1a]');
                 msgEl.textContent = data.message || 'Không thể kiểm tra mã giảm giá.';
-                msgEl.classList.add(data.valid ? 'text-tertiary' : 'text-error');
+                msgEl.classList.add(data.valid ? 'text-[#0f766e]' : 'text-[#ba1a1a]');
             }
             if (data.valid) {
                 if (discountEl) discountEl.textContent = '-' + fmtVnd(data.discountAmount || 0);
